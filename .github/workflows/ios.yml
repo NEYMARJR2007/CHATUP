@@ -1,0 +1,39 @@
+name: Build SpicyyChat iPhone app
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'ios/**', '.github/workflows/ios.yml' ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the iPhone project
+        run: |
+          mkdir -p "$RUNNER_TEMP/ios"
+          tar xzf ios/ios-src.tar.gz -C "$RUNNER_TEMP/ios"
+          sips -z 1024 1024 icon-512.png --out "$RUNNER_TEMP/ios/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
+          echo "IOS=$RUNNER_TEMP/ios" >> "$GITHUB_ENV"
+      - name: Build the app (unsigned; Sideloadly signs it on your computer)
+        working-directory: ${{ env.IOS }}
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project SpicyyChat.xcodeproj -scheme SpicyyChat -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Make the IPA file
+        run: |
+          mkdir -p out/Payload
+          cp -R "$IOS/build/Build/Products/Release-iphoneos/SpicyyChat.app" out/Payload/
+          cd out && zip -qry SpicyyChat.ipa Payload && ls -l SpicyyChat.ipa
+      - name: Publish download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ios -y --cleanup-tag || true
+          gh release create ios out/SpicyyChat.ipa --title "SpicyyChat for iPhone (build ${{ github.run_number }})" --notes "iPhone app file for Sideloadly: SpicyyChat.ipa" --prerelease --latest=false
