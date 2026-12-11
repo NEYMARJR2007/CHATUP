@@ -1585,7 +1585,7 @@ function viewSettings(){
   ${GO('help','עזרה','שאלות נפוצות, תנאים, מידע על האפליקציה','help')}
   ${GO('userplus','הזמנת חברים','','invite')}
   ${R('logout','יציאה מהחשבון','','logout','','danger')}
-  <p class="small" style="padding:24px 16px">SpicyyChat · גרסה 9.4</p>
+  <p class="small" style="padding:24px 16px">SpicyyChat · גרסה 9.5</p>
   </div>`;
 }
 function writeProfile(patch){Object.assign(P[ME]=P[ME]||{},patch);const body=clone(P[ME]);qw('profiles/'+ME,()=>db.doc('profiles/'+ME).set(body));refresh()}
@@ -1627,7 +1627,7 @@ function pgAccess(){return{title:'נגישות',body:`${TG('ניגודיות מ�
 function pgHelp(){return{title:'עזרה',body:`${GO('help','שאלות נפוצות','','faq')}${GO('file','תנאים ופרטיות','','terms')}${GO('info','מידע על האפליקציה','','appinfo')}`}}
 function pgFaq(){const Q=[['איך מזמינים חברים?','שולחים להם את הקישור לאפליקציה (הגדרות ← הזמנת חברים). הם נרשמים, יוצרים פרופיל ומופיעים אצלך ברשימת האנשים.'],['איך מוצאים מישהו?','בחיפוש בלשונית צ׳אטים: לפי שם, @שם משתמש או מספר טלפון.'],['איך מתקשרים?','בצ׳אט עם החבר לוחצים על הטלפון (שיחה קולית) או על המצלמה (שיחת וידאו). אפשר גם מלשונית שיחות.'],['למה השיחה לא מתחברת?','ברשתות סלולריות מסוימות צריך שרת TURN. מוסיפים אותו בקובץ config.js לפי מדריך ההתקנה.'],['איך שולחים הודעה קולית?','כשתיבת ההודעה ריקה, כפתור השליחה הופך למיקרופון. לוחצים כדי להקליט ושולחים עם החץ.'],['איך מתקינים כאפליקציה?','הגדרות ← התקנה במסך הבית. באייפון: Safari ← שיתוף ← הוספה למסך הבית.'],['מה המשמעות של הווי?','וי אחד: נשלחה. שני וי: הגיעה. שני וי צהובים: נקראה.'],['למה לא קיבלתי התראה?','בדקו בהגדרות ← התראות ש"התראות כשהאפליקציה סגורה" מופעלות במכשיר הזה, ושהצ׳אט לא מושתק. באייפון ההתראות עובדות רק אחרי התקנה למסך הבית.']];return{title:'שאלות נפוצות',body:`<div class="faq">${Q.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`}}
 function pgTerms(){return{title:'תנאים ופרטיות',body:`<div class="ptext" style="font-size:14.5px;color:var(--ink)"><p><b>שימוש.</b> אין לשלוח ב־SpicyyChat תוכן פוגעני, מטריד או לא חוקי.</p><p><b>מה נשמר.</b> הפרופיל, ההודעות, המדיה והסטטוסים נשמרים בשרת של האפליקציה. הודעות של צ׳אט נגישות רק לחברי הצ׳אט. השם ושם המשתמש גלויים לכל משתמשי SpicyyChat. מי רואה את התמונה, האודות, הטלפון, יום ההולדת, הקישורים והסטטוסים נקבע בהגדרות הפרטיות, והשרת חוסם גישה ממי שאין לו הרשאה.</p><p><b>שיחות.</b> הקול והווידאו עוברים ישירות בין המכשירים ואינם נשמרים.</p><p><b>מחיקה.</b> אפשר למחוק את החשבון מהגדרות ← חשבון.</p></div>`}}
-function pgAppInfo(){return{title:'מידע על האפליקציה',body:`<div class="hero"><div class="logo" style="font-size:48px;margin:0">Spicyy<b>Chat</b></div><p>גרסה 9.4 · הודעות ושיחות בזמן אמת</p><p class="small">© 2026 SpicyyChat</p></div>`}}
+function pgAppInfo(){return{title:'מידע על האפליקציה',body:`<div class="hero"><div class="logo" style="font-size:48px;margin:0">Spicyy<b>Chat</b></div><p>גרסה 9.5 · הודעות ושיחות בזמן אמת</p><p class="small">© 2026 SpicyyChat</p></div>`}}
 function pgInvite(){const me=prof(ME);const link=location.href.split('#')[0];const txt=`בוא/י לדבר איתי ב־SpicyyChat! נרשמים כאן: ${link} · שם המשתמש שלי: @${me.username||''}`;return{title:'הזמנת חברים',body:`<div class="hero">${ic('userplus',52)}<p>שלחו לחברים את הקישור. אחרי שהם נרשמים ויוצרים פרופיל, הם יופיעו כאן ואפשר לשלוח להם הודעות ולהתקשר.</p>${navigator.share?`<div class="acts"><button class="btn" data-a="shareInvite">שיתוף ההזמנה</button></div>`:''}</div><div class="plabel">הודעת ההזמנה</div><div class="copybox" dir="rtl"><code dir="rtl">${esc(txt)}</code><button class="ib" data-a="copyT" data-t="${esc(txt)}" aria-label="העתקה">${ic('copy')}</button></div><div class="plabel">כבר ב־SpicyyChat · ${Object.keys(P).length}</div>${Object.keys(P).map(u=>u===ME?'':personRow(u)).join('')}`}}
 function pgPeople(){const L=Object.keys(P).filter(u=>u!==ME).sort((a,b)=>pname(a).localeCompare(pname(b),'he'));return{title:'אנשים ב־SpicyyChat',body:L.map(u=>personRow(u,'personInfo')).join('')||'<div class="empty"><b>אין עדיין אנשים נוספים</b></div>'}}
 function pgStarred(){const L=[];Object.keys(ST.starred).forEach(cid=>{const c=CH[cid];if(!c)return;(ST.starred[cid]||[]).forEach(mid=>{const m=(MS[cid]?msgsOf(cid):[]).find(x=>x.id===mid);L.push([c,mid,m])})});return{title:'הודעות מסומנות בכוכב',body:L.length?L.map(([c,mid,m])=>`<button class="row" data-a="openChat" data-id="${c.id}" data-mid="${mid}">${avChat(c,42)}<span class="rm"><span class="rn">${esc(chatMeta(c).name)}</span><span class="rp">${ic('starf')}<span>${m?esc(previewText(m)):'פתיחת ההודעה בצ׳אט'}</span></span></span></button>`).join(''):`<div class="empty">${ic('star',48)}<b>אין הודעות מסומנות</b>לחיצה ארוכה על הודעה ← "סימון בכוכב".</div>`}}
@@ -5456,6 +5456,192 @@ async function boot(){
 }
 ST=blankState();
 boot();
+
+/* ================= login screen v2: welcome → phone / Google / email ================= */
+Object.assign(AUTH_ERR,{
+  'auth/billing-not-enabled':'כניסה עם SMS עדיין לא הופעלה. בינתיים אפשר להיכנס עם Google או עם אימייל.',
+  'auth/invalid-phone-number':'מספר הטלפון לא תקין. בדקו את המספר ונסו שוב.',
+  'auth/missing-phone-number':'הקלידו מספר טלפון',
+  'auth/invalid-verification-code':'הקוד שגוי. בדקו את ה־SMS ונסו שוב.',
+  'auth/code-expired':'תוקף הקוד פג. שלחו קוד חדש.',
+  'auth/quota-exceeded':'נשלחו יותר מדי קודים היום. נסו שוב מחר או היכנסו בדרך אחרת.',
+  'auth/captcha-check-failed':'בדיקת האבטחה נכשלה. רעננו את הדף ונסו שוב.',
+  'auth/missing-password':'הקלידו סיסמה'
+});
+(function(){
+  const st=document.createElement('style');
+  st.textContent=`
+.lg2{position:fixed;inset:0;z-index:96;overflow-y:auto;background:var(--bg);display:flex;justify-content:center;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.lg2::before{content:"";position:fixed;inset:-30% -20% auto;height:70%;pointer-events:none;
+  background:radial-gradient(closest-side,var(--accent-soft),transparent);opacity:.9}
+.lg2 .lgc{position:relative;width:100%;max-width:420px;min-height:100%;display:flex;flex-direction:column}
+.lg2 .lgtop{height:44px;display:flex;align-items:center;justify-content:space-between}
+.lg2 .lgback{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--panel);box-shadow:var(--shadow)}
+.lg2 .lgsteps{display:flex;gap:6px}.lg2 .lgsteps i{width:22px;height:5px;border-radius:3px;background:var(--line)}.lg2 .lgsteps i.on{background:var(--accent)}
+.lg2 .lgbody{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 4px 20px}
+.lg2 .lgicon{width:84px;height:84px;border-radius:24px;margin:0 auto 14px;display:block;box-shadow:0 10px 30px rgba(232,89,12,.25)}
+.lg2 .lgname{font-family:var(--f-display);font-size:42px;line-height:1;text-align:center;direction:ltr;margin:0 0 10px}
+.lg2 .lgname b{font-weight:400;color:var(--accent)}
+.lg2 h1{font-size:24px;line-height:1.25;margin:0 0 8px;text-align:center;font-weight:800}
+.lg2 .lgsub{color:var(--muted);font-size:16px;text-align:center;margin:0 0 26px}
+.lg2 .lgbtns{display:flex;flex-direction:column;gap:12px}
+.lg2 .lgb{height:54px;border-radius:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:16px;position:relative;transition:transform .12s,opacity .12s}
+.lg2 .lgb:active{transform:scale(.98)}
+.lg2 .lgb[disabled]{opacity:.45;pointer-events:none}
+.lg2 .lgb .i{position:absolute;inset-inline-start:18px}
+.lg2 .lgb.pri{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 22px rgba(232,89,12,.28)}
+.lg2 .lgb.goo{background:#fff;color:#1f1f1f;border:1px solid #dadce0}
+.lg2 .lgb.out{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.lg2 .lgb .gsvg{position:absolute;inset-inline-start:18px;width:20px;height:20px}
+.lg2 .lgor{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:4px 0}
+.lg2 .lgor::before,.lg2 .lgor::after{content:"";flex:1;height:1px;background:var(--line)}
+.lg2 .lgfoot{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6;padding:6px 12px 4px}
+.lg2 .lgfoot a{color:var(--ink);font-weight:700;text-decoration:underline}
+.lg2 .lglabel{font-size:13px;font-weight:700;color:var(--muted);margin:0 4px 6px}
+.lg2 .lgfield{margin-bottom:14px}
+.lg2 .lgphone{display:flex;height:56px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);overflow:hidden;direction:ltr}
+.lg2 .lgphone:focus-within,.lg2 .lginp:focus{border-color:var(--accent)}
+.lg2 .lgcc{position:relative;display:flex;align-items:center;gap:6px;padding:0 12px 0 14px;border-inline-end:1px solid var(--line);font-weight:800;font-size:16px;white-space:nowrap}
+.lg2 .lgcc select{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+.lg2 .lgcc .car{opacity:.5;font-size:11px}
+.lg2 .lgphone input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:19px;font-weight:700;letter-spacing:.5px;padding:0 14px}
+.lg2 .lginp{width:100%;height:56px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;padding:0 16px;outline:0}
+.lg2 .lgpw{position:relative}.lg2 .lgpw .lginp{padding-inline-end:52px}
+.lg2 .lgeye{position:absolute;top:6px;inset-inline-end:6px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.lg2 .lgnote{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:13px;margin:14px 4px 0}
+.lg2 .lgnote .i{flex:none;margin-top:2px}
+.lg2 .lgotp{position:relative;display:flex;gap:8px;justify-content:center;direction:ltr;margin:6px 0 18px}
+.lg2 .lgotp span{width:48px;height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;font-size:26px;font-weight:800}
+.lg2 .lgotp span.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.lg2 .lgotp{cursor:text}.lg2 .lgotp input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;background:transparent;color:transparent;caret-color:transparent}
+.lg2 .lglinks{display:flex;justify-content:center;gap:18px;margin-top:16px;font-size:14px}
+.lg2 .lglinks button{color:var(--accent);font-weight:700}
+.lg2 .lglinks button[disabled]{color:var(--muted);font-weight:600}
+.lg2 .lgseg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:18px}
+.lg2 .lgseg button{flex:1;height:42px;border-radius:10px;font-weight:800;color:var(--muted)}
+.lg2 .lgseg button.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.lg2 .lgfade{animation:lgin .22s ease}
+@keyframes lgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (min-width:600px){.lg2 .lgc{min-height:auto;margin:auto;background:var(--panel);border-radius:28px;box-shadow:var(--shadow);padding:20px 24px 16px}.lg2 .lgphone,.lg2 .lginp,.lg2 .lgotp span{background:var(--panel2)}}
+@media (prefers-reduced-motion:reduce){.lg2 .lgfade{animation:none}}`;
+  document.head.appendChild(st);
+})();
+const GSVG=`<svg class="gsvg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+
+function loginV2(start){
+  gate('none');$('#auth')?.remove();
+  const el=document.createElement('div');el.className='lg2';el.id='auth';
+  const S={view:start||'home',cc:'972',num:'',e164:'',vid:null,left:0,timer:0,busy:false,emode:'login',email:''};
+  const flagOf=c=>{const r=COUNTRIES.find(x=>x[0]===c);const m=r&&/(\p{Regional_Indicator}{2})/u.exec(r[1]);return m?m[1]:'🌐'};
+  const foot=`<p class="lgfoot">בהמשך את/ה מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a> ואת <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></p>`;
+  const top=(steps,on)=>`<div class="lgtop"><button class="lgback" type="button" data-go="back" aria-label="חזרה">${ic('back',22)}</button>${steps?`<div class="lgsteps" aria-hidden="true">${Array.from({length:steps},(_,i)=>`<i class="${i<on?'on':''}"></i>`).join('')}</div>`:''}<span style="width:44px"></span></div>`;
+  const stop=()=>{clearInterval(S.timer)};
+  const go=v=>{stop();S.view=v;draw()};
+
+  function draw(){
+    let h='';
+    if(S.view==='home'){
+      h=`<div class="lgtop"></div><div class="lgbody lgfade">
+        <img class="lgicon" src="icon-192.png" alt="">
+        <div class="lgname">Spicyy<b>Chat</b></div>
+        <p class="lgsub">הודעות, שיחות, סטטוסים ושורטים.<br>הכול במקום אחד.</p>
+        <div class="lgbtns">
+          <button class="lgb pri" type="button" data-go="phone">${ic('phone',20)}המשך עם מספר טלפון</button>
+          <button class="lgb goo" type="button" data-alt="g">${GSVG}המשך עם Google</button>
+          <div class="lgor">או</div>
+          <button class="lgb out" type="button" data-go="email">${ic('mail',20)}המשך עם אימייל</button>
+        </div></div>${foot}`;
+    }else if(S.view==='phone'){
+      h=`${top(2,1)}<div class="lgbody lgfade">
+        <h1>מה מספר הטלפון שלך?</h1>
+        <p class="lgsub">נשלח אליך קוד אימות ב־SMS.<br>אם כבר יש לך חשבון, פשוט תיכנס/י אליו.</p>
+        <form id="lgpf" novalidate>
+          <div class="lgfield"><div class="lglabel">מספר טלפון</div>
+            <div class="lgphone"><label class="lgcc"><span class="flg">${flagOf(S.cc)}</span><span class="ccv">+${S.cc}</span><span class="car">▼</span>
+              <select id="lgcc" aria-label="מדינה">${COUNTRIES.map(([c,n])=>`<option value="${c}" ${c===S.cc?'selected':''}>${n} (+${c})</option>`).join('')}</select></label>
+              <input id="lgnum" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="050-123-4567" value="${esc(S.num)}" aria-label="מספר טלפון"></div></div>
+          <button class="lgb pri" id="lgsend" type="submit">שליחת קוד</button>
+        </form>
+        <p class="lgnote">${ic('lock',15)}<span>המספר משמש רק לכניסה ולמציאת חברים. מי רואה אותו נקבע בהגדרות הפרטיות.</span></p></div>${foot}`;
+    }else if(S.view==='code'){
+      h=`${top(2,2)}<div class="lgbody lgfade">
+        <h1>הקלד/י את הקוד</h1>
+        <p class="lgsub">שלחנו קוד בן 6 ספרות אל<br><b dir="ltr">${esc(prettyPhone(S.e164))}</b></p>
+        <div class="lgotp" id="lgotp">${'<span></span>'.repeat(6)}<input id="lgcode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="קוד האימות מה־SMS"></div>
+        <button class="lgb pri" id="lgok" type="button" disabled>אישור</button>
+        <div class="lglinks"><button type="button" id="lgre" disabled>שליחה חוזרת</button><button type="button" data-go="phone">שינוי המספר</button></div></div>`;
+    }else if(S.view==='email'){
+      const m=S.emode;
+      h=`${top(0)}<div class="lgbody lgfade">
+        <h1>${m==='reset'?'איפוס סיסמה':m==='signup'?'יצירת חשבון':'כניסה עם אימייל'}</h1>
+        <p class="lgsub">${m==='reset'?'נשלח לך קישור לבחירת סיסמה חדשה.':m==='signup'?'בחר/י אימייל וסיסמה לחשבון החדש.':'ברוך/ה השב/ה! הקלד/י את פרטי החשבון.'}</p>
+        ${m!=='reset'?`<div class="lgseg" role="tablist"><button type="button" role="tab" data-em="login" class="${m==='login'?'on':''}">כניסה</button><button type="button" role="tab" data-em="signup" class="${m==='signup'?'on':''}">הרשמה</button></div>`:''}
+        <form id="lgef" novalidate>
+          <div class="lgfield"><div class="lglabel">אימייל</div><input class="lginp" id="lgem" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" value="${esc(S.email)}"></div>
+          ${m!=='reset'?`<div class="lgfield"><div class="lglabel">סיסמה</div><div class="lgpw"><input class="lginp" id="lgpw" type="password" dir="ltr" autocomplete="${m==='login'?'current-password':'new-password'}" placeholder="${m==='signup'?'לפחות 6 תווים':''}"><button class="lgeye" type="button" id="lgeye" aria-label="הצגת הסיסמה">${ic('eye',20)}</button></div></div>`:''}
+          <button class="lgb pri" id="lgesub" type="submit">${m==='login'?'כניסה':m==='signup'?'יצירת חשבון':'שליחת קישור לאיפוס'}</button>
+        </form>
+        <div class="lglinks">${m==='login'?'<button type="button" data-em="reset">שכחתי סיסמה</button>':m==='reset'?'<button type="button" data-em="login">חזרה לכניסה</button>':''}</div></div>${foot}`;
+    }
+    el.innerHTML=`<div class="lgc">${h}</div>`;
+    wire();
+  }
+
+  function wire(){
+    if(S.view==='phone'){
+      const sel=$('#lgcc',el),inp=$('#lgnum',el),btn=$('#lgsend',el);
+      const ok=()=>{btn.disabled=digits(inp.value).length<7};ok();
+      sel.onchange=()=>{S.cc=sel.value;$('.ccv',el).textContent='+'+S.cc;$('.flg',el).textContent=flagOf(S.cc);inp.focus()};
+      inp.oninput=()=>{S.num=inp.value;ok()};
+      $('#lgpf',el).onsubmit=async e=>{e.preventDefault();if(S.busy)return;S.e164=toE164(S.cc,inp.value);
+        if(!/^\+\d{8,15}$/.test(S.e164)){toast('מספר הטלפון לא תקין');inp.focus();return}
+        S.busy=true;btn.disabled=true;btn.textContent='שולח קוד…';
+        try{S.vid=await sendSmsCode(S.e164);go('code')}
+        catch(err){console.warn(err);authErr(err);btn.disabled=false;btn.textContent='שליחת קוד'}finally{S.busy=false}};
+      setTimeout(()=>inp.focus(),80);
+    }else if(S.view==='code'){
+      const inp=$('#lgcode',el),boxes=$$('#lgotp span',el),okb=$('#lgok',el),re=$('#lgre',el);
+      const paint=()=>{const v=inp.value;boxes.forEach((b,i)=>{b.textContent=v[i]||'';b.classList.toggle('cur',i===Math.min(v.length,5)&&document.activeElement===inp)});okb.disabled=v.length!==6};
+      const tick=()=>{S.left--;if(S.left<=0){stop();re.disabled=false;re.textContent='שליחת קוד חדש'}else re.textContent=`שליחה חוזרת בעוד 0:${String(S.left).padStart(2,'0')}`};
+      S.left=61;tick();S.timer=setInterval(tick,1000);
+      re.onclick=async()=>{re.disabled=true;try{S.vid=await sendSmsCode(S.e164);toast('נשלח קוד חדש');stop();S.left=61;tick();S.timer=setInterval(tick,1000)}catch(err){authErr(err);re.disabled=false}};
+      const submit=async()=>{if(inp.value.length!==6||S.busy)return;S.busy=true;okb.disabled=true;okb.textContent='מאמת…';
+        try{const cred=firebase.auth.PhoneAuthProvider.credential(S.vid,inp.value);await fauth.signInWithCredential(cred);stop();resetRecaptcha()}
+        catch(err){console.warn(err);authErr(err);inp.value='';paint();inp.focus();okb.textContent='אישור'}finally{S.busy=false}};
+      inp.addEventListener('input',()=>{inp.value=digits(inp.value).slice(0,6);paint();if(inp.value.length===6)submit()});
+      inp.addEventListener('focus',paint);inp.addEventListener('blur',paint);
+      okb.onclick=submit;
+      $('#lgotp',el).addEventListener('click',()=>inp.focus());
+      setTimeout(()=>{inp.focus();paint()},80);
+    }else if(S.view==='email'){
+      const em=$('#lgem',el),pw=$('#lgpw',el),b=$('#lgesub',el);
+      em.oninput=()=>{S.email=em.value};
+      const eye=$('#lgeye',el);if(eye)eye.onclick=()=>{pw.type=pw.type==='password'?'text':'password';eye.setAttribute('aria-label',pw.type==='password'?'הצגת הסיסמה':'הסתרת הסיסמה');pw.focus()};
+      $('#lgef',el).onsubmit=async e=>{e.preventDefault();const m=S.emode,mail=em.value.trim(),pass=pw?pw.value:'';
+        if(!mail){toast('הקלידו אימייל');em.focus();return}
+        if(m!=='reset'&&pass.length<6){toast(m==='signup'?'הסיסמה צריכה לכלול לפחות 6 תווים':'הקלידו סיסמה');pw.focus();return}
+        const t=b.textContent;b.disabled=true;b.textContent='רגע…';
+        try{
+          if(m==='login')await fauth.signInWithEmailAndPassword(mail,pass);
+          else if(m==='signup')await fauth.createUserWithEmailAndPassword(mail,pass);
+          else{await fauth.sendPasswordResetEmail(mail);toast('שלחנו קישור לאיפוס הסיסמה לאימייל שלך');S.emode='login';draw();return}
+        }catch(err){authErr(err)}finally{if(b.isConnected){b.disabled=false;b.textContent=t}}};
+      setTimeout(()=>(S.email?pw||em:em).focus(),80);
+    }
+  }
+
+  el.addEventListener('click',e=>{
+    const g=e.target.closest('[data-go]');
+    if(g){const v=g.dataset.go;if(v==='back'){if(S.view==='code')go('phone');else{resetRecaptcha();go('home')}}else go(v);return}
+    const m=e.target.closest('[data-em]');if(m){S.emode=m.dataset.em;draw();return}
+    const a=e.target.closest('[data-alt="g"]');if(a){googleLogin();return}
+  });
+  draw();$('#layers').appendChild(el);
+}
+authScreen=function(){loginV2('home')};
+emailLogin=function(){try{resetRecaptcha()}catch(e){}loginV2('email')};
+
 </script>
 </body>
 </html>
