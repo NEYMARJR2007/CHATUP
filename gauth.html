@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SpicyyChat – כניסה עם Google</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff;color:#21140D}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#EDEDEF}}
+.b{text-align:center}.s{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid #FFEADB;border-top-color:#E8590C;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="b"><div class="s"></div><div id="m">מתחברים עם Google…</div></div>
+<script>
+/* Used only by the iPhone app: Google's sign-in runs here, in Safari, and the result goes back to the app. */
+(function(){
+  var CID='60685364216-8npp2ipa56vd8l1ui9dd517us18d6q3e.apps.googleusercontent.com';
+  var back=function(q){location.replace('spicyychat://google?'+q)};
+  var h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search);
+  if(h.get('id_token')||h.get('error')){
+    var ok=h.get('state')&&h.get('state')===sessionStorage.getItem('gst');
+    sessionStorage.removeItem('gst');
+    history.replaceState(null,'',location.pathname);
+    if(!ok)back('error=state');
+    else if(h.get('id_token'))back('id_token='+encodeURIComponent(h.get('id_token')));
+    else back('error='+encodeURIComponent(h.get('error')==='access_denied'?'cancel':h.get('error')));
+  }else if(q.get('start')){
+    var rnd=function(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),function(b){return b.toString(16).padStart(2,'0')}).join('')};
+    var st=rnd();sessionStorage.setItem('gst',st);
+    location.replace('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({
+      client_id:CID,redirect_uri:location.origin+location.pathname,response_type:'id_token',
+      scope:'openid email profile',nonce:rnd(),state:st,prompt:'select_account'}));
+  }else{
+    document.getElementById('m').textContent='הדף הזה משמש לכניסה מתוך האפליקציה.';
+    document.querySelector('.s').remove();
+  }
+})();
+</script>
+</body>
+</html>
